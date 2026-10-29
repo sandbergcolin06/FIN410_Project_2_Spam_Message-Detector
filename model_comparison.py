@@ -34,17 +34,39 @@ models = {
     "Linear SVM": LinearSVC(class_weight='balanced', random_state=42)
 }
 
-for name, model in models.items():
-    pipe = Pipeline([
-        ('tfidf', TfidfVectorizer(stop_words='english', ngram_range=(1, 2), max_features=5000)),
-        ('clf', model)
-    ])
+def is_correct(true_val, pred_val):
+    if pred_val == true_val:
+        return 1
+    else:
+        return 0
+
+with pd.ExcelWriter('model_comparison_output.xlsx', engine='openpyxl') as writer:    
+    for name, model in models.items():
+        pipe = Pipeline([
+            ('tfidf', TfidfVectorizer(stop_words='english', ngram_range=(1, 2), max_features=5000)),
+            ('clf', model)
+        ])
+
+        pipe.fit(X_train, y_train)
+        y_pred = pipe.predict(X_test)
+
+        results_df = pd.DataFrame({
+        'text': X_test,
+        'true_label': y_test,
+        'pred_label': y_pred,  # Make sure 'preds' holds your Linear SVM predictions
+        'error': y_test - y_pred
+        })
+
+        print(results_df)
+        results_df.to_excel(writer, sheet_name=name, index=False)
     
-    pipe.fit(X_train, y_train)
-    y_pred = pipe.predict(X_test)
-    
-    print(f"=== {name} ===")
-    print(classification_report(y_test, y_pred, target_names=['Ham (0)', 'Spam (1)'], digits=4))
+        print(f"=== {name} ===")
+        report_dict = classification_report(y_test, y_pred, target_names=['Ham (0)', 'Spam (1)'], digits=4)
+
+        report_df = pd.DataFrame([report_dict]).transpose()
+
+        report_df.to_excel(writer, sheet_name=f'{name}-Report', index=False)
+        
 
 # 5. Plot Confusion Matrix for the best model (e.g., Linear SVM)
 best_pipe = Pipeline([
