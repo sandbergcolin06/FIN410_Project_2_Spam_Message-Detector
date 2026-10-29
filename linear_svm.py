@@ -74,17 +74,25 @@ with pd.ExcelWriter('Linear_SVM_errors.xlsx', engine='openpyxl') as writer:
 
 
 # 5. Plot Confusion Matrix for the best model (e.g., Linear SVM)
-best_pipe = Pipeline([
+svm_pipeline = Pipeline([
     ('tfidf', TfidfVectorizer(stop_words='english', ngram_range=(1, 2), max_features=5000)),
     ('clf', LinearSVC(class_weight='balanced', random_state=42))
 ])
-best_pipe.fit(X_train, y_train)
+svm_pipeline.fit(X_train, y_train)
 
-ConfusionMatrixDisplay.from_estimator(
-    best_pipe, X_test, y_test, display_labels=['Ham', 'Spam'], cmap='Blues'
-)
-plt.title("Linear SVM Confusion Matrix")
+#ConfusionMatrixDisplay.from_estimator(
+#    svm_pipeline, X_test, y_test, display_labels=['Ham', 'Spam'], cmap='Blues'
+#)
+#plt.title("Linear SVM Confusion Matrix")
 #plt.show()
+
+# export model to .pkl file
+
+import joblib
+
+joblib.dump(svm_pipeline, 'spam_detector_model.pkl')
+print("Model successfully saved to 'spam_detector_model.pkl'!")
+
 
 
 
