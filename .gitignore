@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local generated dataset
+spam_clean.csv
+
+# Trained model artifacts
+*.pkl
+*.joblib
+
+# Message-level exports
+**/holdout_errors.csv
+**/false_positives.csv
+**/false_negatives.csv
+
+# Local exports and temporary files
+*.xlsx
+.DS_Store

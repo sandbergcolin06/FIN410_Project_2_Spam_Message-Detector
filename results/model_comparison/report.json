@@ -1,0 +1,126 @@
+{
+  "source_csv": "spam_clean.csv",
+  "seed": 42,
+  "model_selection_metric": "validation spam F1 (average precision tie-break)",
+  "selected_model": "Hybrid Logistic Regression",
+  "unique_messages": 5171,
+  "split_sizes": {
+    "train": 3102,
+    "validation": 1034,
+    "test": 1035
+  },
+  "label_mapping": {
+    "ham": 0,
+    "spam": 1
+  },
+  "validation_metrics": [
+    {
+      "model": "Naive Bayes",
+      "accuracy": 0.9680851063829787,
+      "precision": 1.0,
+      "recall": 0.7461538461538462,
+      "f1": 0.8546255506607929,
+      "average_precision": 0.9508283145196811,
+      "tn": 904,
+      "fp": 0,
+      "fn": 33,
+      "tp": 97
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.97678916827853,
+      "precision": 0.9140625,
+      "recall": 0.9,
+      "f1": 0.9069767441860465,
+      "average_precision": 0.9426971118860035,
+      "tn": 893,
+      "fp": 11,
+      "fn": 13,
+      "tp": 117
+    },
+    {
+      "model": "Linear SVM",
+      "accuracy": 0.9835589941972921,
+      "precision": 0.9669421487603306,
+      "recall": 0.9,
+      "f1": 0.9322709163346613,
+      "average_precision": 0.9568707367856343,
+      "tn": 900,
+      "fp": 4,
+      "fn": 13,
+      "tp": 117
+    },
+    {
+      "model": "Hybrid Logistic Regression",
+      "accuracy": 0.9912959381044487,
+      "precision": 0.991869918699187,
+      "recall": 0.9384615384615385,
+      "f1": 0.9644268774703557,
+      "average_precision": 0.9838706590962735,
+      "tn": 903,
+      "fp": 1,
+      "fn": 8,
+      "tp": 122
+    }
+  ],
+  "test_metrics": [
+    {
+      "model": "Naive Bayes",
+      "selected": false,
+      "accuracy": 0.9690821256038648,
+      "precision": 1.0,
+      "recall": 0.7557251908396947,
+      "f1": 0.8608695652173913,
+      "average_precision": 0.9560128362438647,
+      "tn": 904,
+      "fp": 0,
+      "fn": 32,
+      "tp": 99
+    },
+    {
+      "model": "Logistic Regression",
+      "selected": false,
+      "accuracy": 0.9719806763285024,
+      "precision": 0.8923076923076924,
+      "recall": 0.8854961832061069,
+      "f1": 0.8888888888888888,
+      "average_precision": 0.9609032429219833,
+      "tn": 890,
+      "fp": 14,
+      "fn": 15,
+      "tp": 116
+    },
+    {
+      "model": "Linear SVM",
+      "selected": false,
+      "accuracy": 0.978743961352657,
+      "precision": 0.9504132231404959,
+      "recall": 0.8778625954198473,
+      "f1": 0.9126984126984127,
+      "average_precision": 0.9676854927914921,
+      "tn": 898,
+      "fp": 6,
+      "fn": 16,
+      "tp": 115
+    },
+    {
+      "model": "Hybrid Logistic Regression",
+      "selected": true,
+      "accuracy": 0.9826086956521739,
+      "precision": 0.952,
+      "recall": 0.9083969465648855,
+      "f1": 0.9296875,
+      "average_precision": 0.9816516634341959,
+      "tn": 898,
+      "fp": 6,
+      "fn": 12,
+      "tp": 119
+    }
+  ],
+  "notes": [
+    "Exact duplicate messages removed before data splitting.",
+    "Average precision is sklearn's non-interpolated AP, not trapezoidal PR AUC.",
+    "The test set is used for one final evaluation, not model selection.",
+    "External-dataset tests and adversarial robustness are separate experiments."
+  ]
+}

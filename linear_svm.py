@@ -1,98 +1,92 @@
-## working gemini code that needs to be edited further
+"""Diagnose the Linear SVM baseline defined in model_comparison.py.
 
-import html
-import pandas as pd
+Usage:
+    python clean_data.py
+    python linear_svm.py
+    python linear_svm.py --data spam_clean.csv --output-dir results/linear_svm
+
+This diagnostic is not a model-selection or tuning procedure.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from sklearn.model_selection import train_test_split
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.naive_bayes import MultinomialNB
-from sklearn.linear_model import LogisticRegression
-from sklearn.svm import LinearSVC
-from sklearn.pipeline import Pipeline
-from sklearn.metrics import classification_report, ConfusionMatrixDisplay
-import sys
+import pandas as pd
+from sklearn.metrics import ConfusionMatrixDisplay, classification_report
 
-# force terminal to print special characters
-sys.stdout.reconfigure(encoding='utf-8')
-
-# 1. Load Data (Adjust column names to match your CSV)
-df = pd.read_csv('spam_clean.csv') # Assuming columns: ['label', 'text']
-df = df.dropna(subset=['Spam?', 'Text'])
-
-# 2. Clean HTML artifacts & encode labels
-df['text_clean'] = df['Text'].apply(lambda x: html.unescape(str(x)))
-df['target'] = df['Spam?'].map({'ham': 0, 'spam': 1})
-
-X = df['text_clean']
-y = df['target']
-
-# 3. Stratified Train/Test Split (80/20)
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.20, stratify=y, random_state=42
+from model_comparison import (
+    RANDOM_STATE, build_models, calculate_metrics, load_data, split_dataset,
 )
 
-# Define linear svm model name and object
-name = "Linear SVM"
-model = LinearSVC(class_weight='balanced', random_state=42)
+
+def run_svm_analysis(csv_path: str | Path = "spam_clean.csv",
+                     output_dir: str | Path = "results/linear_svm",
+                     seed: int = RANDOM_STATE) -> dict:
+    """Fit shared SVM baseline on development data and diagnose the holdout errors."""
+    output = Path(output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    data = load_data(csv_path)
+    train, validation, test = split_dataset(data, seed)
+    development = pd.concat([train, validation], ignore_index=True)
+
+    svm = build_models(seed)["Linear SVM"]
+    svm.fit(development["Text"], development["target"])
+    predictions = svm.predict(test["Text"])
+    metrics = calculate_metrics(svm, test["Text"], test["target"])
+
+    errors = test.loc[:, ["Text", "Spam?", "target"]].copy()
+    errors["predicted"] = predictions
+    false_positives = errors.loc[(errors["target"] == 0) & (errors["predicted"] == 1)]
+    false_negatives = errors.loc[(errors["target"] == 1) & (errors["predicted"] == 0)]
+    # Message-level exports may contain sensitive information: keep them out of Git.
+    false_positives.to_csv(output / "false_positives.csv", index=False)
+    false_negatives.to_csv(output / "false_negatives.csv", index=False)
+
+    fig, ax = plt.subplots(figsize=(6, 5))
+    ConfusionMatrixDisplay.from_predictions(
+        test["target"], predictions, labels=[0, 1],
+        display_labels=["Ham", "Spam"], ax=ax, colorbar=False,
+    )
+    ax.set_title("Linear SVM: final holdout confusion matrix")
+    fig.tight_layout()
+    fig.savefig(output / "confusion_matrix.png", dpi=160)
+    plt.close(fig)
+
+    report = {
+        "model": "Linear SVM", "dataset": str(csv_path), "seed": seed,
+        "unique_messages": len(data),
+        "split_sizes": {"train": len(train), "validation": len(validation), "test": len(test)},
+        "metrics": metrics,
+        "notes": [
+            "Uses the same input, split, and model configuration as model_comparison.py.",
+            "Fitted on train + validation and assessed on the same final holdout.",
+            "Do not use holdout results to select or tune a model.",
+            "The false-positive and false-negative CSVs contain actual message text; do not commit them.",
+        ],
+    }
+    (output / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print("=== LINEAR SVM: HOLDOUT DIAGNOSTIC ===")
+    print(classification_report(test["target"], predictions, labels=[0, 1],
+                                target_names=["Ham", "Spam"], digits=4, zero_division=0))
+    print(f"Average precision: {metrics['average_precision']:.4f}")
+    print(f"False positives: {len(false_positives)} | False negatives: {len(false_negatives)}")
+    print(f"Saved reports to: {output.resolve()}")
+    return report
 
 
-pipe = Pipeline([
-        ('tfidf', TfidfVectorizer(stop_words='english', ngram_range=(1, 2), max_features=5000)),
-        ('clf', model)
-    ])
-    
-pipe.fit(X_train, y_train)
-y_pred = pipe.predict(X_test)
-    
-print(f"=== {name} ===")
-print(classification_report(y_test, y_pred, target_names=['Ham (0)', 'Spam (1)'], digits=4))
-results_df = pd.DataFrame({
-'text': X_test,
-'true_label': y_test,
-'pred_label': y_pred  # Make sure 'preds' holds your Linear SVM predictions
-})
-
-with pd.ExcelWriter('Linear_SVM_errors.xlsx', engine='openpyxl') as writer: 
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", default="spam_clean.csv")
+    parser.add_argument("--output-dir", default="results/linear_svm")
+    parser.add_argument("--seed", type=int, default=RANDOM_STATE)
+    args = parser.parse_args()
+    run_svm_analysis(args.data, args.output_dir, args.seed)
 
 
-# 1. View the 8 False Positives (Actual Ham=0, Predicted Spam=1)
-    false_positives = results_df[(results_df['true_label'] == 0) & (results_df['pred_label'] == 1)]
-    false_positives.to_excel(writer, sheet_name=f'{name}-False Positives', index=False)
-    print("=== FALSE POSITIVES (Ham flagged as Spam) ===")
-#print(false_positives)
-    for msg in false_positives['text']:
-        print(f"- {msg}\n")
-
-# 2. View the 13 False Negatives (Actual Spam=1, Predicted Ham=0)
-    false_negatives = results_df[(results_df['true_label'] == 1) & (results_df['pred_label'] == 0)]
-    false_negatives.to_excel(writer, sheet_name=f'{name}-False Negatives', index=False)
-    print("=== FALSE NEGATIVES (Spam that slipped through) ===")
-#print(false_negatives)
-    for msg in false_negatives['text']: # Print first 5
-        print(f"- {msg}\n")
-    
-
-
-# 5. Plot Confusion Matrix for the best model (e.g., Linear SVM)
-svm_pipeline = Pipeline([
-    ('tfidf', TfidfVectorizer(stop_words='english', ngram_range=(1, 2), max_features=5000)),
-    ('clf', LinearSVC(class_weight='balanced', random_state=42))
-])
-svm_pipeline.fit(X_train, y_train)
-
-#ConfusionMatrixDisplay.from_estimator(
-#    svm_pipeline, X_test, y_test, display_labels=['Ham', 'Spam'], cmap='Blues'
-#)
-#plt.title("Linear SVM Confusion Matrix")
-#plt.show()
-
-# export model to .pkl file
-
-import joblib
-
-joblib.dump(svm_pipeline, 'spam_detector_model.pkl')
-print("Model successfully saved to 'spam_detector_model.pkl'!")
-
-
-
-
+if __name__ == "__main__":
+    main()
