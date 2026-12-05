@@ -1,21 +1,38 @@
-# Python
+# Python artifacts, environments and caches
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
 
-# Local generated dataset
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.log
+
+# Source datasets obtained separately; keep third-party SMS locally
+data/external/
+data/raw/
 spam_clean.csv
 
-# Trained model artifacts
+# Model binaries (recreated by model_comparison.py)
 *.pkl
 *.joblib
 
-# Message-level exports
+# Message-level exports (may contain personal text)
 **/holdout_errors.csv
 **/false_positives.csv
 **/false_negatives.csv
 
-# Local exports and temporary files
+# Legacy exports and OS files
 *.xlsx
 .DS_Store
+Thumbs.db
