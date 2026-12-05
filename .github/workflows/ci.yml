@@ -1,0 +1,36 @@
+name: Tests and reproducibility
+
+on:
+  push:
+    branches: [main, "cleanup/**"]
+  pull_request:
+
+jobs:
+  test-and-train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Run unit and API tests
+        run: python -m pytest -q
+      - name: Reproduce UCI training
+        run: |
+          python clean_data.py
+          python model_comparison.py
+      - name: Verify trained hybrid is available
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("results/model_comparison/report.json").read_text())
+          assert report["selected_model"] == "Hybrid Logistic Regression", report["selected_model"]
+          assert Path("results/model_comparison/spam_detector_model.pkl").is_file()
+          print("Fresh-checkout model training succeeded.")
+          PY

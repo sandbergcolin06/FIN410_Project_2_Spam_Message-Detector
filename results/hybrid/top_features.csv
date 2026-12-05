@@ -1,0 +1,41 @@
+feature,coefficient,direction
+word_tfidf__txt,2.4120119368111235,spam
+word_tfidf__uk,2.3948994415417464,spam
+word_tfidf__text,2.121399861070309,spam
+word_tfidf__www,2.080336711244176,spam
+word_tfidf__reply,1.9567402972158163,spam
+char_tfidf__50p,1.8919297195830787,spam
+word_tfidf__50,1.8333330906171934,spam
+char_tfidf__150,1.8255769451407913,spam
+word_tfidf__com,1.798659303217297,spam
+word_tfidf__free,1.7478103389354145,spam
+char_tfidf__150p,1.7428022029341366,spam
+word_tfidf__won,1.7173222134018107,spam
+word_tfidf__new,1.7120381921516685,spam
+word_tfidf__mobile,1.6221517249851867,spam
+word_tfidf__150p,1.5869997916889076,spam
+char_tfidf__ 08,1.578870141305307,spam
+word_tfidf__claim,1.5544338885288147,spam
+word_tfidf__chat,1.5045990593548977,spam
+char_tfidf__ to 8,1.4647527445346658,spam
+char_tfidf__o 8,1.4647527445346658,spam
+word_tfidf__ok,-1.1625804252958998,ham
+char_tfidf__...,-1.154703513477083,ham
+word_tfidf__da,-1.001617681276422,ham
+char_tfidf__ i ,-0.9374373921331488,ham
+word_tfidf__got,-0.8483975987879699,ham
+word_tfidf__ll,-0.8450990267881965,ham
+word_tfidf__come,-0.8368393407864751,ham
+word_tfidf__home,-0.8221289501492176,ham
+word_tfidf__later,-0.7668302508695569,ham
+word_tfidf__hey,-0.7518219855794103,ham
+word_tfidf__way,-0.7473535650649412,ham
+char_tfidf__my ,-0.7422471049209406,ham
+word_tfidf__pls,-0.7407825121206121,ham
+char_tfidf__.. ,-0.7368425370257712,ham
+word_tfidf__know,-0.703955352818027,ham
+word_tfidf__don,-0.6910155533591732,ham
+word_tfidf__lor,-0.6734147934172875,ham
+word_tfidf__oh,-0.660852234644164,ham
+word_tfidf__lol,-0.6516968318895091,ham
+char_tfidf__ my ,-0.6515421429982577,ham

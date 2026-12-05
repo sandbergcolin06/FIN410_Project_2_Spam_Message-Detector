@@ -1,0 +1,5 @@
+model,selected_on_uci,accuracy,precision,recall,f1,average_precision,tn,fp,fn,tp
+Naive Bayes,False,0.692821,0.004167,0.001835,0.002548,0.147277,1765,239,544,1
+Logistic Regression,False,0.627697,0.068376,0.058716,0.063179,0.152275,1568,436,513,32
+Linear SVM,False,0.62142,0.053191,0.045872,0.049261,0.147854,1559,445,520,25
+Hybrid Logistic Regression,True,0.747744,0.104839,0.023853,0.038864,0.149518,1893,111,532,13

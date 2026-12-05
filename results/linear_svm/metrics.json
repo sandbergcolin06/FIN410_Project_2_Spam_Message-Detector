@@ -1,0 +1,28 @@
+{
+  "model": "Linear SVM",
+  "dataset": "spam_clean.csv",
+  "seed": 42,
+  "unique_messages": 5171,
+  "split_sizes": {
+    "train": 3102,
+    "validation": 1034,
+    "test": 1035
+  },
+  "metrics": {
+    "accuracy": 0.978743961352657,
+    "precision": 0.9504132231404959,
+    "recall": 0.8778625954198473,
+    "f1": 0.9126984126984127,
+    "average_precision": 0.9676854927914921,
+    "tn": 898,
+    "fp": 6,
+    "fn": 16,
+    "tp": 115
+  },
+  "notes": [
+    "Uses the same input, split, and model configuration as model_comparison.py.",
+    "Fitted on train + validation and assessed on the same final holdout.",
+    "Do not use holdout results to select or tune a model.",
+    "The false-positive and false-negative CSVs contain actual message text; do not commit them."
+  ]
+}

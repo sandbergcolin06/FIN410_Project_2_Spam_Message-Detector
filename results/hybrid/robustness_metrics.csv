@@ -1,0 +1,4 @@
+alteration,changed_messages,unchanged_messages,clean_spam_recall,altered_spam_recall,recall_drop_percentage_points
+leetspeak,131,0,0.9083969465648855,0.9007633587786259,0.7633587786259555
+insert_spaces,130,1,0.9076923076923077,0.9076923076923077,0.0
+insert_dots,130,1,0.9076923076923077,0.9153846153846154,-0.7692307692307665

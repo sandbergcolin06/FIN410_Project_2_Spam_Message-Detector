@@ -1,0 +1,55 @@
+{
+  "model": "Hybrid Logistic Regression",
+  "source_csv": "spam_clean.csv",
+  "seed": 42,
+  "unique_messages": 5171,
+  "split_sizes": {
+    "train": 3102,
+    "validation": 1034,
+    "test": 1035
+  },
+  "holdout_metrics": {
+    "accuracy": 0.9826086956521739,
+    "precision": 0.952,
+    "recall": 0.9083969465648855,
+    "f1": 0.9296875,
+    "average_precision": 0.9816516634341959,
+    "tn": 898,
+    "fp": 6,
+    "fn": 12,
+    "tp": 119
+  },
+  "robustness": [
+    {
+      "alteration": "leetspeak",
+      "changed_messages": 131,
+      "unchanged_messages": 0,
+      "clean_spam_recall": 0.9083969466,
+      "altered_spam_recall": 0.9007633588,
+      "recall_drop_percentage_points": 0.7633587786
+    },
+    {
+      "alteration": "insert_spaces",
+      "changed_messages": 130,
+      "unchanged_messages": 1,
+      "clean_spam_recall": 0.9076923077,
+      "altered_spam_recall": 0.9076923077,
+      "recall_drop_percentage_points": 0.0
+    },
+    {
+      "alteration": "insert_dots",
+      "changed_messages": 130,
+      "unchanged_messages": 1,
+      "clean_spam_recall": 0.9076923077,
+      "altered_spam_recall": 0.9153846154,
+      "recall_drop_percentage_points": -0.7692307692
+    }
+  ],
+  "notes": [
+    "Matches the hybrid model and split defined in model_comparison.py.",
+    "Final test data is used only for diagnostics, not model selection or tuning.",
+    "Alterations are deterministic synthetic stress tests, not real-world adversarial validation.",
+    "Robustness recall compares the same changed-message subset before and after each alteration.",
+    "False-positive and false-negative CSV files contain message text: do not commit them."
+  ]
+}

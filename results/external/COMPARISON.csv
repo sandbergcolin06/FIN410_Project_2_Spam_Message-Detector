@@ -1,0 +1,9 @@
+dataset,model,ham_evaluated,spam_evaluated,overlap_removed,precision,recall,f1,average_precision,false_positives,false_negatives
+indian_sms,Naive Bayes,1291,727,4,0.868421,0.090784,0.164384,0.738643,10,661
+indian_sms,Logistic Regression,1291,727,4,0.91791,0.507565,0.653676,0.865705,33,358
+indian_sms,Linear SVM,1291,727,4,0.894595,0.455296,0.603464,0.845504,39,396
+indian_sms,Hybrid Logistic Regression,1291,727,4,0.957447,0.557084,0.704348,0.93686,18,322
+moz_smishing,Naive Bayes,2004,545,0,0.004167,0.001835,0.002548,0.147277,239,544
+moz_smishing,Logistic Regression,2004,545,0,0.068376,0.058716,0.063179,0.152275,436,513
+moz_smishing,Linear SVM,2004,545,0,0.053191,0.045872,0.049261,0.147854,445,520
+moz_smishing,Hybrid Logistic Regression,2004,545,0,0.104839,0.023853,0.038864,0.149518,111,532
