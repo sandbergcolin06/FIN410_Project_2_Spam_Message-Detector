@@ -1,0 +1,39 @@
+{
+  "dataset_name": "indian_sms",
+  "source_csv": "data/external/spam_ham_india.csv",
+  "source_sha256": "e6a28126d1c4ec9d805a10cd89f2de2bb63650532102e9f35ab05c909c3a79f3",
+  "reference_uci_csv": "spam_clean.csv",
+  "model_dir": "results/model_comparison",
+  "seed": 42,
+  "selected_model": "Hybrid Logistic Regression",
+  "external_data": {
+    "input_rows": 2267,
+    "text_column": "Msg",
+    "label_column": "Label",
+    "original_label_counts": {
+      "ham": 1522,
+      "spam": 745
+    },
+    "duplicates_removed": 245,
+    "unique_rows_before_overlap_filter": 2022,
+    "mapping": "ham=0; spam=1"
+  },
+  "overlap_audit": {
+    "overlap_with_uci_exact_case_whitespace": 1,
+    "overlap_with_uci_punctuation_insensitive": 4,
+    "overlap_with_extra_references": 0,
+    "total_overlapping_rows_removed": 4,
+    "evaluated_rows_after_overlap_filter": 2018
+  },
+  "class_counts_after_filter": {
+    "ham": 1291,
+    "spam_or_smishing": 727
+  },
+  "notes": [
+    "External data was not used for model training or tuning.",
+    "The saved UCI-selected hybrid was loaded for evaluation.",
+    "Other three baselines were refit on UCI train+validation only.",
+    "Known UCI text overlaps were removed; semantic/source overlap is not completely excluded.",
+    "Controlled modifications are not adversarial security guarantees."
+  ]
+}

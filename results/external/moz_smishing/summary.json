@@ -1,0 +1,50 @@
+{
+  "dataset_name": "moz_smishing",
+  "source_csv": "data/external/moz_smishing.csv",
+  "source_sha256": "814a11d9b05741c4b47eb0d0784b1fd12a2a076f83a714a9908bdda594986ab8",
+  "reference_uci_csv": "spam_clean.csv",
+  "model_dir": "results/model_comparison",
+  "seed": 42,
+  "selected_model": "Hybrid Logistic Regression",
+  "external_data": {
+    "input_rows": 2561,
+    "text_column": "text",
+    "label_column": "label",
+    "original_label_counts": {
+      "Legitimate": 2009,
+      "Smishing": 552
+    },
+    "conflict_policy": "exclude",
+    "conflicting_fingerprint_groups": 4,
+    "conflicting_exact_text_groups": 4,
+    "conflicting_fingerprint_only_groups": 0,
+    "conflicting_rows_excluded": 8,
+    "conflicting_rows_by_target": {
+      "ham": 4,
+      "spam_or_smishing": 4
+    },
+    "duplicates_removed_after_conflict_exclusion": 4,
+    "duplicates_removed": 4,
+    "unique_rows_before_overlap_filter": 2549,
+    "mapping": "Legitimate=0; Smishing=1",
+    "caution": "Exclusion may change sample composition."
+  },
+  "overlap_audit": {
+    "overlap_with_uci_exact_case_whitespace": 0,
+    "overlap_with_uci_punctuation_insensitive": 0,
+    "overlap_with_extra_references": 0,
+    "total_overlapping_rows_removed": 0,
+    "evaluated_rows_after_overlap_filter": 2549
+  },
+  "class_counts_after_filter": {
+    "ham": 2004,
+    "spam_or_smishing": 545
+  },
+  "notes": [
+    "External data was not used for model training or tuning.",
+    "The saved UCI-selected hybrid was loaded for evaluation.",
+    "Other three baselines were refit on UCI train+validation only.",
+    "Known UCI text overlaps were removed; semantic/source overlap is not completely excluded.",
+    "Controlled modifications are not adversarial security guarantees."
+  ]
+}

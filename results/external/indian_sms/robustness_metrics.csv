@@ -1,0 +1,13 @@
+model,alteration,changed_messages,unchanged_messages,clean_spam_recall,altered_spam_recall,recall_drop_percentage_points
+Naive Bayes,leetspeak,727,0,0.090784,0.089409,0.137552
+Naive Bayes,insert_spaces,727,0,0.090784,0.078404,1.237964
+Naive Bayes,insert_dots,727,0,0.090784,0.078404,1.237964
+Logistic Regression,leetspeak,727,0,0.507565,0.482806,2.475928
+Logistic Regression,insert_spaces,727,0,0.507565,0.49381,1.375516
+Logistic Regression,insert_dots,727,0,0.507565,0.49381,1.375516
+Linear SVM,leetspeak,727,0,0.455296,0.441541,1.375516
+Linear SVM,insert_spaces,727,0,0.455296,0.43879,1.650619
+Linear SVM,insert_dots,727,0,0.455296,0.43879,1.650619
+Hybrid Logistic Regression,leetspeak,727,0,0.557084,0.519945,3.713893
+Hybrid Logistic Regression,insert_spaces,727,0,0.557084,0.499312,5.777166
+Hybrid Logistic Regression,insert_dots,727,0,0.557084,0.525447,3.163686
